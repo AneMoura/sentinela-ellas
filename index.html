@@ -68,7 +68,8 @@
         <label>Insônia (0 a 3):</label><select id="insonia"><option value="0">0 - Durmo bem</option><option value="1">1 - Leve</option><option value="2">2 - Moderada</option><option value="3" selected>3 - Frequente</option></select>
         <label>Oscilação de humor (0 a 3):</label><select id="humor"><option value="0">0 - Estável</option><option value="1">1 - Leve</option><option value="2" selected>2 - Moderada</option><option value="3">3 - Intensa</option></select>
         <label>Peso / metabolismo (0 a 3):</label><select id="peso"><option value="0">0 - Estável</option><option value="1">1 - Leve</option><option value="2">2 - Moderada</option><option value="3" selected>3 - Intensa</option></select>
-        <button class="btn-p" onclick="ativarApp()">Ativar Minha Sentinela 🚀</button>
+        <button class="btn-p" onclick="document.getElementById('tela-triagem').style.display='none'; document.getElementById('tela-jogo').style.display='block'; if(typeof ativarApp==='function') ativarApp();">Ativar Minha Sentinela 🚀</button>
+
       </div>
     </div>
     <div id="tela-jogo" style="display:none;">
