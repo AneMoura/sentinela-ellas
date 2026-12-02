@@ -5,21 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sentinela Ellas</title>
   <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#d98880" />
   <style>
     * { box-sizing: border-box; font-family: sans-serif; }
     body { margin: 0; background: #fdf2f2; color: #2c3e50; display: flex; justify-content: center; padding: 10px; }
-    .app { width: 100%; max-width: 450px; background: #fffafa; border-radius: 22px; box-shadow: 0 6px 22px rgba(146,43,33,0.14); overflow: hidden; border: 2px solid #f5b7b1; }
-    .capa { text-align: center; padding: 30px 18px; background: linear-gradient(180deg, #fdedec, #f5eef8); }
-    .capa img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 4px solid #d98880; }
+    .app { width: 100%; max-width: 450px; background: #fffafa; border-radius: 22px; box-shadow: 0 8px 26px rgba(146,43,33,0.16); overflow: hidden; border: 2px solid #f5b7b1; }
+    .capa { text-align: center; padding: 32px 20px; background: linear-gradient(180deg, #fdedec 0%, #f5eef8 100%); animation: fadeIn 0.8s ease; }
+    .capa img { width: 136px; height: 136px; border-radius: 50%; object-fit: cover; border: 4px solid #d98880; box-shadow: 0 6px 18px rgba(217,136,128,0.4); animation: flutuar 3s ease-in-out infinite; }
+    @keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .frase-box { background: rgba(255,255,255,0.85); border: 1px solid #e8daef; border-radius: 14px; padding: 11px 14px; margin: 14px 0 18px; font-style: italic; color: #6c3483; font-size: 13px; line-height: 1.4; }
     .header { background: linear-gradient(135deg, #fdedec, #f5eef8); padding: 12px 14px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #f5b7b1; }
-    .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid #d98880; flex-shrink: 0; }
+    .avatar { width: 62px; height: 62px; border-radius: 50%; object-fit: cover; border: 3px solid #d98880; flex-shrink: 0; }
     .tabs { display: flex; background: #f9ebea; border-bottom: 2px solid #f5b7b1; }
     .tab-btn { flex: 1; padding: 10px 2px; border: none; background: none; font-size: 11px; font-weight: bold; color: #7b241c; cursor: pointer; }
     .tab-btn.ativa { background: #fffafa; color: #8e44ad; border-bottom: 3px solid #8e44ad; }
-    .conteudo { padding: 14px; }
+    .conteudo { padding: 14px; animation: fadeIn 0.35s ease; }
     .card { background: #fff; border: 1px solid #ebdef0; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
     .barra-bg { width: 100%; height: 9px; background: #ebdef0; border-radius: 10px; overflow: hidden; margin: 6px 0; }
-    .barra-fill { height: 100%; background: linear-gradient(90deg, #af7ac5, #d98880); width: 0%; }
+    .barra-fill { height: 100%; background: linear-gradient(90deg, #af7ac5, #d98880); width: 0%; transition: width 0.3s; }
     .trilha { display: flex; gap: 3px; margin: 8px 0; }
     .passo { flex: 1; text-align: center; padding: 5px 1px; border-radius: 6px; font-size: 10.5px; background: #f2f4f4; color: #7f8c8d; }
     .passo.ativo { background: #f5eef8; color: #6c3483; border: 1px solid #af7ac5; font-weight: bold; }
@@ -31,35 +35,43 @@
     .dia-btn { flex: 1; padding: 7px 1px; border-radius: 7px; border: 1px solid #f7dc6f; background: #fff; font-size: 11px; font-weight: bold; cursor: pointer; }
     .dia-btn.sel { background: #f39c12; color: #fff; }
     .dia-btn.ok { background: #d4efdf; color: #145a32; }
-    .ex-item { border-left: 3px solid #f39c12; background: #fef9e7; padding: 8px; border-radius: 8px; margin-bottom: 6px; font-size: 12.5px; }
+    .ex-item { border-left: 3px solid #f39c12; background: #fef9e7; padding: 9px; border-radius: 8px; margin-bottom: 8px; font-size: 12.5px; line-height: 1.4; }
+    .ex-como { display: block; margin-top: 4px; color: #5d4037; font-size: 11.5px; background: #fff; padding: 6px; border-radius: 6px; }
     .pill-btn { flex: 1; min-width: 45%; padding: 8px 4px; border: 1px solid #e6b0aa; border-radius: 8px; background: #fdedec; color: #922b21; font-size: 11.5px; font-weight: bold; cursor: pointer; }
     .res-box { background: #fff5f5; border-left: 3px solid #c0392b; padding: 9px; border-radius: 8px; font-size: 12.5px; margin-top: 6px; }
     .circ { width: 84px; height: 84px; border-radius: 50%; background: #af7ac5; margin: 12px auto; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 12.5px; transition: transform 3s ease-in-out; }
-    .chat-box { max-height: 200px; overflow-y: auto; margin-bottom: 8px; font-size: 12.5px; }
-    .msg-u { background: #ebedef; padding: 7px 10px; border-radius: 10px; margin-bottom: 5px; }
-    .msg-b { background: #fdedec; border-left: 3px solid #d98880; padding: 8px 10px; border-radius: 10px; margin-bottom: 8px; }
+    .chat-box { max-height: 220px; overflow-y: auto; margin-bottom: 8px; font-size: 12.5px; }
+    .msg-u { background: #ebedef; padding: 7px 10px; border-radius: 10px; margin-bottom: 6px; text-align: right; }
+    .msg-b { background: #fdedec; border-left: 3px solid #d98880; padding: 8px 10px; border-radius: 10px; margin-bottom: 8px; line-height: 1.4; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+    .chip { background: #f5eef8; border: 1px solid #d2b4de; color: #6c3483; border-radius: 14px; padding: 5px 9px; font-size: 11px; font-weight: bold; cursor: pointer; }
     .row { display: flex; gap: 5px; }
     .row input { flex: 1; padding: 9px; border: 1px solid #d98880; border-radius: 8px; }
     .row button, .btn-p, .btn-v { background: #8e44ad; color: #fff; border: none; border-radius: 10px; padding: 11px; font-weight: bold; cursor: pointer; }
-    .btn-p { width: 100%; background: linear-gradient(90deg, #8e44ad, #c0392b); font-size: 14.5px; margin-top: 12px; }
+    .btn-p { width: 100%; background: linear-gradient(90deg, #8e44ad, #c0392b); font-size: 14.5px; margin-top: 10px; }
     .btn-v { width: 100%; background: #e67e22; margin-top: 8px; }
     label { display: block; font-size: 12px; font-weight: bold; margin-top: 7px; color: #5b2c6f; }
     input[type=text], input[type=number], select { width: 100%; padding: 7px; border-radius: 8px; border: 1px solid #d2b4de; margin-top: 3px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   </style>
 </head>
 <body>
 <div class="app">
   <div class="capa" id="tela-capa">
     <img src="anninha.png" alt="Anninha" />
-    <h1 style="color:#922b21; margin:12px 0 6px; font-size:22px;">🛡️ Sentinela Ellas</h1>
-    <p style="color:#5b2c6f; font-size:14px; margin-bottom:20px;">Sua mentora virtual gamificada para atravessar cada fase da vida feminina com saúde, estilo e leveza.</p>
-    <button class="btn-p" onclick="document.getElementById('tela-capa').style.display='none'; document.getElementById('app-interno').style.display='block';">Começar Minha Jornada ✨</button>
+    <h1 style="color:#922b21; margin:12px 0 4px; font-size:23px;">🛡️ Sentinela Ellas</h1>
+    <p style="color:#5b2c6f; font-size:13.5px; margin:0;">Sua mentora de saúde, Pilates, estilo e equilíbrio hormonal.</p>
+    <div class="frase-box" id="frase-capa">✨ "Cuidar de você não é luxo, é o alicerce da sua força em todas as fases."</div>
+    <button class="btn-p" onclick="abrirTriagem()">Começar Minha Jornada ✨</button>
+    <button id="btn-continuar" onclick="retomarProgresso()" style="display:none; width:100%; background:#fff; color:#8e44ad; border:1px solid #8e44ad; border-radius:10px; padding:9px; font-weight:bold; margin-top:8px; cursor:pointer;">Continuar de onde parei 🌸</button>
   </div>
+
   <div id="app-interno" style="display:none;">
     <div class="header">
       <img src="anninha.png" alt="Anninha" class="avatar" />
       <div><h3 id="saudacao" style="margin:0 0 3px; color:#922b21; font-size:16px;">Olá! Eu sou a Anninha 🌸</h3><p id="subtitulo" style="margin:0; font-size:12.5px; color:#4a235a;">Vamos fazer sua triagem rápida?</p></div>
     </div>
+
     <div class="conteudo" id="tela-triagem">
       <div class="card">
         <label>Seu nome:</label><input type="text" id="nome" value="Ana" />
@@ -68,10 +80,10 @@
         <label>Insônia (0 a 3):</label><select id="insonia"><option value="0">0 - Durmo bem</option><option value="1">1 - Leve</option><option value="2">2 - Moderada</option><option value="3" selected>3 - Frequente</option></select>
         <label>Oscilação de humor (0 a 3):</label><select id="humor"><option value="0">0 - Estável</option><option value="1">1 - Leve</option><option value="2" selected>2 - Moderada</option><option value="3">3 - Intensa</option></select>
         <label>Peso / metabolismo (0 a 3):</label><select id="peso"><option value="0">0 - Estável</option><option value="1">1 - Leve</option><option value="2">2 - Moderada</option><option value="3" selected>3 - Intensa</option></select>
-        <button class="btn-p" onclick="document.getElementById('tela-triagem').style.display='none'; document.getElementById('tela-jogo').style.display='block'; if(typeof ativarApp==='function') ativarApp();">Ativar Minha Sentinela 🚀</button>
-
+        <button class="btn-p" onclick="ativarApp()">Ativar Minha Sentinela 🚀</button>
       </div>
     </div>
+
     <div id="tela-jogo" style="display:none;">
       <div class="tabs">
         <button class="tab-btn ativa" onclick="verAba('jornada', this)">🏠 Jornada</button>
@@ -80,6 +92,7 @@
         <button class="tab-btn" onclick="verAba('jogos', this)">🎮 Jogos</button>
         <button class="tab-btn" onclick="verAba('chat', this)">💬 Chat</button>
       </div>
+
       <div class="conteudo aba-painel" id="aba-jornada">
         <div class="card">
           <div style="display:flex; justify-content:space-between; font-weight:bold; color:#6c3483; font-size:13.5px;"><span id="txt-nivel">⭐ Nível 1</span><span id="txt-xp">0 XP</span></div>
@@ -90,54 +103,3 @@
         </div>
         <div class="carta" id="box-carta"></div>
         <div class="card"><h4 style="margin:0 0 8px; color:#6c3483;">🎯 Missões de Hoje</h4><div id="lista-missoes"></div></div>
-      </div>
-      <div class="conteudo aba-painel" id="aba-vip" style="display:none;">
-        <div class="card" style="background:#fef9e7; border-color:#f1c40f;">
-          <b style="color:#9a7d0a; font-size:13px;">👑 PROGRAMA VIP: 7 DIAS (15 MIN/DIA)</b>
-          <p style="font-size:12px; margin:4px 0;">Pilates + ativação metabólica para qualidade de vida e peso.</p>
-          <div class="dias-row" id="barra-dias"></div>
-          <h4 id="dia-titulo" style="margin:8px 0 6px; color:#7e5109;"></h4>
-          <div id="lista-ex-dia"></div>
-          <button class="btn-v" id="btn-dia" onclick="concluirVip()">✅ Concluir Treino (+80 XP)</button>
-          <div id="dica-ouro" style="display:none; background:#eafaf1; padding:8px; border-radius:8px; font-size:12px; color:#145a32; margin-top:8px;"></div>
-        </div>
-      </div>
-      <div class="conteudo aba-painel" id="aba-estilo" style="display:none;">
-                <div class="card"><h4 style="margin:0 0 6px; color:#922b21;">👗 Estilo por Ocasião</h4><div class="pill-row"><button class="pill-btn" onclick="dicaEstilo('look','trabalho')">💼 Trabalho</button><button class="pill-btn" onclick="dicaEstilo('look','casual')">☀️ Casual</button><button class="pill-btn" onclick="dicaEstilo('look','festa')">✨ Festa</button><button class="pill-btn" onclick="dicaEstilo('look','casa')">🏡 Casa</button></div><div class="res-box" id="res-look">Escolha uma ocasião acima! 🌸</div></div>
-        <div class="card"><h4 style="margin:0 0 6px; color:#8e44ad;">💄 Maquiagem & Pele</h4><div class="pill-row"><button class="pill-btn" onclick="dicaEstilo('make','dia')">🌤️ Dia</button><button class="pill-btn" onclick="dicaEstilo('make','madura')">💎 Pele Madura</button><button class="pill-btn" onclick="dicaEstilo('make','noite')">🌙 Noite</button></div><div class="res-box" id="res-make">Escolha um estilo! ✨</div></div>
-        <div class="card"><h4 style="margin:0 0 6px; color:#1e8449;">🥗 Nutrição Prática</h4><div class="pill-row"><button class="pill-btn" onclick="dicaEstilo('nutri','cafe')">☕ Café</button><button class="pill-btn" onclick="dicaEstilo('nutri','almoco')">🍽️ Almoço</button><button class="pill-btn" onclick="dicaEstilo('nutri','lanche')">🍎 Lanche</button><button class="pill-btn" onclick="dicaEstilo('nutri','jantar')">🥣 Jantar</button></div><div class="res-box" id="res-nutri">Escolha uma refeição! 💚</div></div>
-      </div>
-
-      <div class="conteudo aba-painel" id="aba-jogos" style="display:none;">
-        <div class="card"><h4 style="margin:0 0 6px; color:#8e44ad;">🗺️ Passar de Fase</h4><p id="fj-desafio" style="font-size:12.5px; font-weight:bold;"></p><div id="fj-botoes"></div><p id="fj-msg" style="font-size:12px; font-weight:bold; margin:4px 0 0;"></p></div>
-        <div class="card"><h4 style="margin:0 0 6px; color:#922b21;">❓ Quiz da Anninha (+30 XP)</h4><p id="quiz-q" style="font-size:12.5px; font-weight:bold;"></p><div id="quiz-alts"></div><p id="quiz-fb" style="font-size:12px; font-weight:bold;"></p><button onclick="proxQuiz()" style="background:none; border:none; color:#8e44ad; text-decoration:underline; font-size:12px; cursor:pointer;">Próxima pergunta ➡️</button></div>
-        <div class="card" style="text-align:center;"><h4 style="margin:0 0 4px; color:#6c3483;">🌬️ Respiração Guiada (+40 XP)</h4><div class="circ" id="circ-resp">Pronta?</div><button class="btn-p" id="btn-resp" onclick="respirar()" style="margin-top:4px;">Iniciar Respiração</button></div>
-      </div>
-
-      <div class="conteudo aba-painel" id="aba-chat" style="display:none;">
-        <div class="card"><h4 style="margin:0 0 6px; color:#922b21;">💬 Converse com a Anninha</h4><div class="chat-box" id="chat-box"></div><div class="row"><input type="text" id="pergunta" placeholder="Escreva para a Anninha..." /><button onclick="mandarChat()">Enviar</button></div></div>
-      </div>
-    </div>
-  </div>
-</div>
-<script>
-var st={nome:"Ana",fase:"Fase 2: Travessia (Perimenopausa)",foco:"Metabolismo e Peso",xp:0,carta:"Priorize proteínas, sono sem telas e exercícios de força.",dia:1,feitos:[],fj:1,qIdx:0};
-function verAba(n,b){var p=document.querySelectorAll(".aba-painel");for(var i=0;i<p.length;i++)p[i].style.display="none";var t=document.querySelectorAll(".tab-btn");for(var j=0;j<t.length;j++)t[j].classList.remove("ativa");document.getElementById("aba-"+n).style.display="block";b.classList.add("ativa");}
-function addXP(pts){st.xp+=pts;var nv=Math.floor(st.xp/100)+1,pr=st.xp%100;document.getElementById("txt-nivel").innerText="⭐ Nível "+nv;document.getElementById("txt-xp").innerText=st.xp+" XP ("+pr+"/100)";document.getElementById("barra-xp").style.width=pr+"%";if(nv>=2){var c=document.getElementById("box-carta");if(c){c.style.display="block";c.innerHTML="<b>📜 Carta:</b> "+st.carta;}}if(nv>=3){var p5=document.getElementById("p5");if(p5){p5.innerText="5. Mestra ✨";p5.classList.add("ativo");}}}
-var DIAS=[{t:"Dia 1: Despertar Metabólico",ex:["1. Respiração Costal (3 min)","2. Ponte sobre Ombros (6 min)","3. Marcha Elevada (6 min)"],ouro:"💧 Beba 500 ml de água ao acordar!"},{t:"Dia 2: Cintura & Queima Suave",ex:["1. Rotação de Tronco (4 min)","2. Prancha na Parede (5 min)","3. Agachamento + Braços (6 min)"],ouro:"🥚 Inclua proteína no café!"},{t:"Dia 3: Assoalho Pélvico",ex:["1. Gato e Vaca (4 min)","2. Perdigueiro Lento (6 min)","3. Ponte Borboleta (5 min)"],ouro:"🍵 Evite cafeína após 15h!"},{t:"Dia 4: Força de Pernas",ex:["1. Panturrilha (4 min)","2. Afundo com Apoio (6 min)","3. Chute Lateral (5 min)"],ouro:"🥗 Comece o almoço pela salada!"},{t:"Dia 5: Mobilidade & Energia",ex:["1. Círculos de Ombros (4 min)","2. Serra Sentada (5 min)","3. Passo Lateral Cardio (6 min)"],ouro:"☀️ 10 min de sol pela manhã!"},{t:"Dia 6: Core & Equilíbrio",ex:["1. Equilíbrio em Um Pé (4 min)","2. Abdominal Pilates (6 min)","3. Agachamento + Pulso (5 min)"],ouro:"🍽️ Jante 2h30 antes de dormir!"},{t:"Dia 7: Restauração Total",ex:["1. Posição da Criança (5 min)","2. Alongamento Pernas (5 min)","3. Relaxamento Guiado (5 min)"],ouro:"👑 Semana concluída!"}];
-function loadDia(d){st.dia=d;var b=document.getElementById("barra-dias");if(!b)return;b.innerHTML="";for(var i=1;i<=7;i++){(function(num){var btn=document.createElement("button"),ok=st.feitos.indexOf(num)!==-1;btn.className="dia-btn"+(num===st.dia?" sel":"")+(ok?" ok":"");btn.innerText=ok?"✅"+num:"D"+num;btn.onclick=function(){loadDia(num);};b.appendChild(btn);})(i);}var p=DIAS[d-1];document.getElementById("dia-titulo").innerText=p.t;var l=document.getElementById("lista-ex-dia");l.innerHTML="";for(var j=0;j<p.ex.length;j++)l.innerHTML+="<div class='ex-item'>"+p.ex[j]+"</div>";var ok=st.feitos.indexOf(d)!==-1,bt=document.getElementById("btn-dia"),ou=document.getElementById("dica-ouro");bt.disabled=ok;bt.innerText=ok?"🎉 Concluído (+80 XP)":"✅ Concluir Dia "+d+" (+80 XP)";ou.style.display=ok?"block":"none";ou.innerText=p.ouro;}
-function concluirVip(){if(st.feitos.indexOf(st.dia)===-1){st.feitos.push(st.dia);addXP(80);loadDia(st.dia);}}
-var FASES_J=[{d:"Fase 1 (Sono): 22h30 e sem sono. O que abre a porta?",ops:[{t:"📱 Mexer no celular na cama",ok:false,m:"A luz azul atrapalha!"},{t:"🌙 Desligar telas e respirar fundo",ok:true,m:"Porta 1 aberta!"}]},{d:"Fase 2 (Metabolismo): Como ativar o corpo após os 40?",ops:[{t:"🥗 Proteínas + Pilates/força",ok:true,m:"Isso! Última fase liberada!"},{t:"🥤 Pular refeições o dia todo",ok:false,m:"Isso trava o metabolismo!"}]},{d:"Fase 3 (Mente): Bateu ansiedade no dia. Como agir?",ops:[{t:"🍫 Descontar no doce",ok:false,m:"Respire e escolha o caminho gentil!"},{t:"🌸 Pausa de 5 min e água",ok:true,m:"🏆 VITÓRIA! +100 XP!"}]}];
-function loadFJ(){var box=document.getElementById("fj-botoes");if(!box)return;box.innerHTML="";document.getElementById("fj-msg").innerText="";if(st.fj>3){document.getElementById("fj-desafio").innerText="🏆 Você venceu as 3 Fases!";return;}var f=FASES_J[st.fj-1];document.getElementById("fj-desafio").innerText=f.d;for(var i=0;i<f.ops.length;i++){(function(o){var b=document.createElement("button");b.className="alt-btn";b.innerText=o.t;b.onclick=function(){document.getElementById("fj-msg").innerText=o.m;if(o.ok){if(st.fj===3)addXP(100);setTimeout(function(){st.fj++;loadFJ();},1200);}};box.appendChild(b);})(f.ops[i]);}}
-var QZ=[{q:"Qual hormônio fragmenta o sono na perimenopausa?",a:["A) Progesterona","B) Insulina","C) Adrenalina"],c:0,e:"Progesterona tem efeito calmante natural."},{q:"Por que o Pilates ajuda no peso após os 40?",a:["A) Substitui água","B) Preserva massa muscular","C) Impede o sono"],c:1,e:"Músculos ativos queimam mais energia."},{q:"O que regula o relógio biológico pela manhã?",a:["A) 5 cafés","B) Quarto escuro","C) 10 min de luz solar"],c:2,e:"A luz solar regula serotonina e melatonina."}];
-function loadQZ(){var item=QZ[st.qIdx];document.getElementById("quiz-q").innerText=item.q;document.getElementById("quiz-fb").innerText="";var d=document.getElementById("quiz-alts");if(!d)return;d.innerHTML="";for(var i=0;i<item.a.length;i++){(function(idx){var b=document.createElement("button");b.className="alt-btn";b.innerText=item.a[idx];b.onclick=function(){var fb=document.getElementById("quiz-fb");if(idx===item.c){fb.style.color="#1e8449";fb.innerText="🎉 +30 XP! "+item.e;addXP(30);}else{fb.style.color="#922b21";fb.innerText="💡 Quase! "+item.e;}};d.appendChild(b);})(i);}}
-function proxQuiz(){st.qIdx=(st.qIdx+1)%QZ.length;loadQZ();}
-function respirar(){var c=document.getElementById("circ-resp"),btn=document.getElementById("btn-resp"),n=0;btn.disabled=true;function step(){if(n>=3){c.style.transform="scale(1)";c.innerText="Zen! ✨";btn.disabled=false;addXP(40);return;}n++;c.innerText="Inspire...";c.style.transform="scale(1.3)";setTimeout(function(){c.innerText="Solte...";c.style.transform="scale(0.9)";setTimeout(step,3000);},3000);}step();}
-function dicaEstilo(tipo,ch){var textos={look:{trabalho:"Calça de alfaiataria + blusa fluida respirável + blazer leve.",casual:"Vestido midi em algodão ou pantacourt com tênis branco.",festa:"Vestido envelope ou macacão reto em cores que iluminam.",casa:"Conjunto coordenado de malha macia para conforto e autoestima."},make:{dia:"BB Cream hidratante + blush cremoso + máscara de cílios.",madura:"Hidratação prévia + base fluida luminosa (sem pós pesados).",noite:"Esfumado marrom quente + batom cremoso rosado."},nutri:{cafe:"Ovos mexidos + pão integral + fruta com fibras.",almoco:"50% salada/legumes + 25% proteína + 25% carboidrato integral.",lanche:"Iogurte natural com aveia e canela ou castanhas.",jantar:"Sopa de legumes com frango ou omelete leve 2h30 antes de dormir."}};document.getElementById("res-"+tipo).innerText=textos[tipo][ch];addXP(10);}
-function ativarApp(){var nome=document.getElementById("nome").value||"Ana",idade=+document.getElementById("idade").value,ciclo=document.getElementById("ciclo").value,ins=+document.getElementById("insonia").value,hum=+document.getElementById("humor").value,pes=+document.getElementById("peso").value;var fase="Fase 1: Despertar (Ciclo Fértil)",pid="p1",carta="Constância no sono constrói vitalidade.",mEx={t:"Registrar energia do dia",x:50};if(idade>=60){fase="Fase 4: Sabedoria (Maturidade)";pid="p4";carta="Força e vínculos mantêm autonomia.";mEx={t:"Alongamento 10 min + conversar",x:60};}else if(ciclo==="ausente"||idade>=52){fase="Fase 3: Renascimento (Menopausa)";pid="p3";carta="Força protege ossos e coração.";mEx={t:"Caminhada ao sol 15 min",x:60};}else if(ciclo==="irregular"||(idade>=38&&(ins>=2||hum>=2||pes>=2))){fase="Fase 2: Travessia (Perimenopausa)";pid="p2";carta="Proteínas e sono sem telas protegem seu corpo.";mEx={t:"Proteína no café e jantar",x:50};}var ps=document.querySelectorAll(".passo");for(var i=0;i<ps.length;i++)ps[i].classList.remove("ativo");document.getElementById(pid).classList.add("ativo");var foco="Higiene do Sono",dica="Horários fixos para dormir e menos telas à noite.";if(pes>=ins&&pes>=hum){foco="Metabolismo e Peso";dica="Priorize proteínas, água e exercícios de força.";}else if(hum>ins&&hum>pes){foco="Equilíbrio Emocional";dica="Pausas de respiração e sol pela manhã.";}st.nome=nome;st.fase=fase;st.foco=foco;st.xp=0;st.carta=carta;document.getElementById("saudacao").innerText="Olá, "+nome+"! Eu sou a Anninha 🌸";document.getElementById("subtitulo").innerText="Com você na "+fase;document.getElementById("txt-fase").innerText=fase;document.getElementById("txt-dica").innerHTML="<b>💡 Dica ("+foco+"):</b> "+dica;var ms=[];if(ins>=2)ms.push({t:"Desligar telas 30 min antes de deitar",x:50});if(pes>=2)ms.push({t:"Caminhada ou alongamento (20 min)",x:60});if(hum>=2)ms.push({t:"Respiração profunda (5 min)",x:40});ms.push(mEx);var box=document.getElementById("lista-missoes");box.innerHTML="";for(var k=0;k<ms.length;k++){(function(m){var b=document.createElement("button");b.className="m-btn";b.innerText="⬜ "+m.t+" (+"+m.x+" XP)";b.onclick=function(){if(!b.classList.contains("feita")){b.classList.add("feita");b.innerText="✅ "+m.t;addXP(m.x);}};box.appendChild(b);})(ms[k]);}loadDia(1);loadFJ();loadQZ();addXP(0);}
-function mandarChat(){var inp=document.getElementById("pergunta"),tx=inp.value.trim();if(!tx)return;var cb=document.getElementById("chat-box");cb.innerHTML+="<div class='msg-u'><b>Você:</b> "+tx+"</div>";inp.value="";var p=tx.toLowerCase(),r="Obrigada por dividir isso, "+st.nome+"! Explore as abas VIP, Estilo e Jogos hoje 🌸";if(p.indexOf("sono")!==-1||p.indexOf("dormir")!==-1)r="Acordar à noite é comum na "+st.fase+". Teste a Respiração Guiada na aba Jogos!";else if(p.indexOf("peso")!==-1||p.indexOf("emagrecer")!==-1)r="Confira o plano de 7 dias na aba 👑 VIP e o Prato Inteligente na aba 💄 Estilo!";cb.innerHTML+="<div class='msg-b'><b>🌸 Anninha:</b> "+r+"</div>";cb.scrollTop=cb.scrollHeight;}
-loadDia(1);loadFJ();loadQZ();
-</script>
-</body>
-</html>
-
