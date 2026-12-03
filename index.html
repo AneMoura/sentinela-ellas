@@ -51,18 +51,23 @@
 
     <div class="conteudo" id="tela-triagem">
       <div class="card">
-        <label>Seu nome:</label><input type="text" id="nome" value="Ana" />
-        <label>Sua idade:</label><input type="number" id="idade" value="40" />
-        <label>Ciclo menstrual:</label>
+        <label>1. Seu nome:</label><input type="text" id="nome" value="Ana" />
+        <label>2. Sua idade:</label><input type="number" id="idade" value="40" />
+        <label>3. Ciclo menstrual:</label>
         <select id="ciclo">
           <option value="regular">Regular</option>
           <option value="irregular" selected>Irregular / Perimenopausa</option>
           <option value="ausente">Menopausa (12+ meses)</option>
         </select>
+        <label>4. Insônia (0 a 3):</label>
+        <select id="insonia"><option value="0">0 - Durmo bem</option><option value="1">1 - Leve</option><option value="2">2 - Moderada</option><option value="3" selected>3 - Frequente</option></select>
+        <label>5. Oscilação de humor (0 a 3):</label>
+        <select id="humor"><option value="0">0 - Estável</option><option value="1">1 - Leve</option><option value="2" selected>2 - Moderada</option><option value="3">3 - Intensa</option></select>
+        <label>6. Peso / metabolismo (0 a 3):</label>
+        <select id="peso"><option value="0">0 - Estável</option><option value="1">1 - Leve</option><option value="2">2 - Moderada</option><option value="3" selected>3 - Intensa</option></select>
         <button class="btn-p" onclick="ativarApp()">Ativar Minha Sentinela</button>
       </div>
     </div>
-
     <div id="tela-jogo" style="display:none;">
       <div class="tabs">
         <button class="tab-btn ativa" onclick="aba('jornada',this)">Jornada</button>
@@ -126,12 +131,16 @@
 function ativarApp() {
   var n = document.getElementById("nome").value || "Ana";
   var c = document.getElementById("ciclo").value;
+  var ins = +document.getElementById("insonia").value;
+  var hum = +document.getElementById("humor").value;
+  var pes = +document.getElementById("peso").value;
   var f = c === "ausente" ? "Fase 3: Menopausa" : (c === "irregular" ? "Fase 2: Perimenopausa" : "Fase 1: Ciclo Fértil");
+  var dica = pes >= ins && pes >= hum ? "Foco Metabolismo: priorize proteínas, água e Pilates." : (hum > ins ? "Foco Emocional: pausas de respiração e sol pela manhã." : "Foco Sono: desligue telas 30 min antes de dormir.");
   document.getElementById("saudacao").innerText = "Olá, " + n + "! Eu sou a Anninha";
   document.getElementById("subtitulo").innerText = f;
   document.getElementById("txt-fase").innerText = f;
-  document.getElementById("txt-dica").innerText = "Priorize proteínas, sono sem telas e exercícios de força.";
-  document.getElementById("chat-box").innerHTML = "<div class='msg-b'><b>Anninha:</b> Oi, " + n + "! Como posso ajudar hoje?</div>";
+  document.getElementById("txt-dica").innerText = dica;
+  document.getElementById("chat-box").innerHTML = "<div class='msg-b'><b>Anninha:</b> Oi, " + n + "! Estou com você na " + f + ". Como posso ajudar hoje?</div>";
   document.getElementById("tela-triagem").style.display = "none";
   document.getElementById("tela-jogo").style.display = "block";
 }
@@ -142,3 +151,17 @@ function aba(nome, btn) {
   btn.classList.add("ativa");
 }
 function calcIMC() {
+  var p = +document.getElementById("vip-peso").value, a = +document.getElementById("vip-altura").value / 100;
+  if (!p || !a) return;
+  var box = document.getElementById("res-imc"); box.style.display = "block";
+  box.innerHTML = "<b>Seu IMC:</b> " + (p / (a * a)).toFixed(1) + " | <b>Água:</b> " + Math.round(p * 35) + " ml/dia";
+}
+function enviarChat() {
+  var inp = document.getElementById("pergunta"), tx = inp.value.trim(); if (!tx) return;
+  var cb = document.getElementById("chat-box");
+  cb.innerHTML += "<div class='msg-u'><b>Você:</b> " + tx + "</div><div class='msg-b'><b>Anninha:</b> Estou com você! Beba água e faça 10 min de Pilates hoje.</div>";
+  inp.value = "";
+}
+</script>
+</body>
+</html>
